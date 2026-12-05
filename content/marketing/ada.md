@@ -24,7 +24,7 @@ Ada's overview shows the authentic weekly-plan workflow already recorded in both
 
 ## Companion revision
 
-Ada’s introduction pairs the existing Loopi ceramic brand character with a warm bilingual greeting and three clearly scripted conversation prompts. Tap and keyboard activation share the same response. Animation retains Loopi’s reduced-motion, offscreen and hidden-tab suspension. The actual localized dialogue, delegation and output screenshots remain below the greeting; this interaction does not send a model request or collect user input. Homepage uses the updated Work v2 film to explain xopc through real editable spreadsheet and presentation results; learning retains the full onboarding walkthrough.
+Ada’s introduction pairs the existing Loopi ceramic brand character with a warm bilingual greeting and three clearly scripted conversation prompts. Tap and keyboard activation share the same response. Animation retains Loopi’s reduced-motion, offscreen and hidden-tab suspension. The actual localized dialogue, delegation and output screenshots remain below the greeting; this interaction does not send a model request or collect user input. Homepage uses the updated Work v2 film to explain xopc through real editable spreadsheet and presentation results.
 
 ## Lifestyle film v2 · 2026-10-22
 

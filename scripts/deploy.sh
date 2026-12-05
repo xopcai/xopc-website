@@ -111,7 +111,6 @@ main() {
         ./ $SERVER:$REMOTE_DIR/
     rsync -az --delete --exclude='cache' \
         "$LOCAL_BUILD_DIR/.next/" "$SERVER:$REMOTE_DIR/.next/"
-    rsync -az --delete "$LOCAL_BUILD_DIR/public/blog/" "$SERVER:$REMOTE_DIR/public/blog/"
     echo -e "${GREEN}✓ 源码与本地构建产物同步完成${NC}"
 
     # 3. Install runtime dependencies and restart PM2 without building on the server.

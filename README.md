@@ -106,7 +106,7 @@ one workspace, with a persistent launch-plan summary linking the chapters.
 The hero leads with the brand slogan, paper notes and interactive Loopi. Its existing
 SVG motion responds to pointer/tap input and pauses offscreen or for reduced motion.
 A concise bilingual Work v2 film follows the story: files → editable spreadsheet and
-presentation → revision. The full onboarding walkthrough remains on learning pages.
+presentation → revision.
 
 On wide, tall viewports, the workspace stays in view while scrolling through the four
 chapters. Phones, short viewports, and pages without JavaScript use an inline scene per
@@ -130,23 +130,6 @@ Desktop resolution reports `assets-pending` when the selected release has no ins
 that platform, rather than returning an empty successful response during a partial upload.
 Loading and error states retain platform switching, and errors provide retry and official
 release-page links. Run `node --test scripts/test-desktop-downloads.mjs` for this regression.
-
-## Product map
-
-The default explorer is prerendered for both languages and can be prefetched as a
-static route. Query-string initialization lives in `product-map-query.tsx` behind
-Suspense; its fallback is the complete default explorer, not a blank loading screen.
-Search, group, view and node links initialize in the browser without forcing a new
-server render. Without JavaScript, the default overview remains readable.
-
-The native product explorer lives at `/zh/product-map` and `/en/product-map`, with desktop and mobile navigation links. It reuses the site's theme, language control and desktop demo video. Locale switching retains `view`, `node`, `q` and `group` URL parameters.
-
-- `lib/product-map/manifest.json`: stable feature IDs, hierarchy, relations, guides and journeys.
-- `messages/product-map/{zh,en}.json`: full localized content and interface copy. Keep the two files structurally identical.
-- `components/product-map/`: React explorer and interactive mind map.
-- `node scripts/check-product-map.mjs`: verify translation parity, placeholders, feature coverage and graph references.
-
-The public map links to localized product guides where available and labels English-only references. Experimental and evolving capabilities are explicitly marked. Update both languages when product capabilities change. Canonical and language-alternate URLs are defined on the route, and both locales are included in the sitemap.
 
 ## Short product films
 
@@ -185,27 +168,6 @@ Previous Personal AI and Work releases remain available at their original URLs.
 Their former homepage narrative is documented in
 `content/marketing/personal-ai-work.md`. Legacy `#personal-ai` links redirect to
 the localized Ada page; `#work` links redirect to the restored homepage film.
-
-The learn page features the 45-second portrait office overview at
-`/zh/learn?course=office-overview` (and `/en/learn?course=office-overview`).
-Published assets live in `public/media/promos/office-overview/v1/zh-CN/`:
-`video.mp4`, `poster.jpg`, and `captions.vtt`, tracked with Git LFS.
-The editable composition, narration and source manifest remain in the sibling
-`xopc-tutorials/videos/xopc-office-promo/` project. Publish revisions in a new
-version directory and update `promoMedia` in `components/learn/course-library.tsx`.
-Both locales use Chinese narration, explicitly labeled in the player.
-
-## Inside xopc engineering blog
-
-The blog lives at `/zh/blog` and `/en/blog`. Article bodies are authored in
-`content/blog/<slug>/zh.md`, with metadata in frontmatter and portable illustrations
-under the adjacent `images/` directory. A shared Markdown renderer handles
-typography, captions, tables and responsive light/dark diagrams. See
-[the authoring guide](content/blog/README.md). Each article has Chinese and English Markdown, localized illustrations and
-share artwork, reciprocal language links, and a canonical URL for each language.
-Articles focus on concrete problems, design decisions, and trade-offs. The published registry in
-`lib/blog.ts` drives the index, article routes and sitemap. New social artwork
-lives beside each article in `content/blog/<slug>/images/`.
 
 ## HarmonyOS invited beta
 

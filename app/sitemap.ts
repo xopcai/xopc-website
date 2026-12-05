@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
 
-import { blogArticles, blogAlternates } from "@/lib/blog";
 import { locales } from "@/lib/i18n/config";
 
 const origin = "https://xopc.ai";
@@ -37,31 +36,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  const mapPages = locales.map((locale) => ({
-    url: `${origin}/${locale}/product-map`,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-    alternates: { languages: languageAlternates("/product-map") },
-  }));
-
-  const learnPages: MetadataRoute.Sitemap = locales.map((locale) => ({
-    url: `${origin}/${locale}/learn`,
-    changeFrequency: "monthly",
-    priority: 0.8,
-    alternates: { languages: languageAlternates("/learn") },
-  }));
-
-  const useCasePages: MetadataRoute.Sitemap = locales.map((locale) => ({
-    url: `${origin}/${locale}/use-cases`,
-    changeFrequency: "monthly",
-    priority: 0.9,
-    alternates: { languages: languageAlternates("/use-cases") },
-  }));
-
-  const blogPages: MetadataRoute.Sitemap = [
-    ...locales.map((locale) => ({ url: `${origin}/${locale}/blog`, changeFrequency: "monthly" as const, priority: 0.8, alternates: { languages: languageAlternates("/blog") } })),
-    ...blogArticles.map((article) => ({ url: `${origin}${article.path}`, lastModified: article.date, changeFrequency: "monthly" as const, priority: 0.8, alternates: { languages: Object.fromEntries(Object.entries(blogAlternates(article.slug)).map(([locale, path]) => [locale, `${origin}${path}`])) } })),
-  ];
-
-  return [...blogPages, ...homePages, ...adaPages, ...useCasePages, ...mapPages, ...learnPages, ...legalPages];
+  return [...homePages, ...adaPages, ...legalPages];
 }

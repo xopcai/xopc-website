@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight, MessageCircle, PanelsTopLeft, Play } from "lucide-react";
+import { ArrowDown, MessageCircle, PanelsTopLeft, Play } from "lucide-react";
 import { ProductFilmButton } from "@/components/product-film-button";
 import previews from "@/content/marketing/experience-previews.json";
 import { experienceCopy } from "@/lib/experience-copy";
@@ -24,7 +24,7 @@ export function WorkSection({ locale }: { locale: Locale }) {
   return <section className={styles.section} id="work" aria-labelledby="work-title">
     <div className={styles.heading}>
       <div><p className={styles.eyebrow}>Work</p><h2 id="work-title">{c.work.headline}</h2><p className={styles.description}>{c.work.description}</p></div>
-      <div className={styles.actions}><ProductFilmButton locale={locale} film={film} title={c.work.film} label={c.work.watch} /><a href={`/${locale}/use-cases`}>{c.samples}<ArrowUpRight size={15} aria-hidden="true" /></a></div>
+      <div className={styles.actions}><ProductFilmButton locale={locale} film={film} title={c.work.film} label={c.work.watch} /></div>
     </div>
     <div className={styles.outputs}>{c.work.points.map(point => {
       const capture = previews.captures[`${point.asset}-${locale}`];
@@ -36,7 +36,7 @@ export function WorkSection({ locale }: { locale: Locale }) {
         <div className={styles.outputCopy}><h3>{point.title}</h3><p>{point.body}</p></div>
       </article>;
     })}</div>
-    <div className={styles.workFoot}><p>{c.work.caption}</p><a href={`/${locale}/learn`}>{c.tutorials}<ArrowUpRight size={15} aria-hidden="true" /></a></div>
+    <p className={styles.workFoot}>{c.work.caption}</p>
   </section>;
 }
 
@@ -47,6 +47,5 @@ export function ExperienceBridge({ locale }: { locale: Locale }) {
     <p className={styles.eyebrow}>{c.choose}</p><h2 id="experience-bridge-title">{c.bridgeTitle}</h2><p className={styles.description}>{c.bridgeDesc}</p>
     <ul className={styles.flow}>{c.bridge.map(step => <li key={step.label}><span>{step.mode}</span><h3>{step.label}</h3><p>{step.body}</p></li>)}</ul>
     <p className={styles.continuity}>{c.bridgeContinue}</p>
-    <a className={styles.bridgeLink} href={`/${locale}/product-map`}>{c.explore}<ArrowUpRight size={15} aria-hidden="true" /></a>
   </section>;
 }

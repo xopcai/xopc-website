@@ -4,66 +4,35 @@ import { Play } from "lucide-react";
 import { useRef, useState } from "react";
 import type { Locale } from "@/lib/i18n/config";
 import { adaFilm } from "@/lib/ada";
-import { productIntro } from "@/lib/product-intro";
 import { launchFilm } from "@/lib/launch-film";
 import { createFilmAnalytics } from "@/lib/film-analytics";
 import styles from "./product-intro-video.module.css";
 
-type Variant = "launch" | "ada" | "intro";
-type Props = { locale: Locale; preload?: "none" | "metadata"; overview?: boolean; variant?: Variant };
+type Variant = "launch" | "ada";
+type Props = { locale: Locale; variant: Variant };
 
-export function ProductIntroVideo(props: Props) {
-  const mode: Variant = props.variant ?? (props.overview ? "launch" : "intro");
-  return <IntroPlayer key={`${props.locale}:${mode}`} locale={props.locale} preload={props.preload} mode={mode} />;
+export function ProductIntroVideo({ locale, variant }: Props) {
+  return <IntroPlayer key={`${locale}:${variant}`} locale={locale} variant={variant} />;
 }
 
-function IntroPlayer({ locale, preload = "none", mode }: { locale: Locale; preload?: "none" | "metadata"; mode: Variant }) {
+function IntroPlayer({ locale, variant }: Props) {
   const zh = locale === "zh";
-  const film = mode === "launch"
-    ? (() => {
-        const f = launchFilm(locale);
-        return {
-          ...f,
-          playLabel: zh ? "接着向前" : "Keep moving",
-          playAria: zh ? "播放产品短片，52 秒" : "Play the 52-second product film",
-          analyticsMethod: "launch-overview",
-          width: 1920,
-          height: 1080,
-          showOverlay: true,
-        };
-      })()
-    : mode === "ada"
-      ? (() => {
-          const f = adaFilm(locale);
-          return {
-            video: f.video,
-            poster: f.poster,
-            captions: f.captions,
-            language: zh ? "zh-CN" : "en-US",
-            captionLabel: zh ? "简体中文" : "English",
-            title: zh ? "Ada · 把周末，还给自己。" : "Ada · A little more weekend for you",
-            duration: f.duration,
-            playLabel: zh ? "把周末，还给自己" : "A little more weekend",
-            playAria: zh ? "播放 Ada 介绍短片，64 秒" : "Play the 64-second Ada film",
-            analyticsMethod: "ada-overview",
-            width: 1920,
-            height: 1080,
-            showOverlay: true,
-          };
-        })()
-      : (() => {
-          const f = productIntro(locale);
-          return {
-            ...f,
-            duration: "",
-            playLabel: "",
-            playAria: f.title,
-            analyticsMethod: "product-intro",
-            width: 3840,
-            height: 2160,
-            showOverlay: false,
-          };
-        })();
+  const film = variant === "launch"
+    ? {
+        ...launchFilm(locale),
+        playLabel: zh ? "接着向前" : "Keep moving",
+        playAria: zh ? "播放产品短片，52 秒" : "Play the 52-second product film",
+        analyticsMethod: "launch-overview",
+      }
+    : {
+        ...adaFilm(locale),
+        language: zh ? "zh-CN" : "en-US",
+        captionLabel: zh ? "简体中文" : "English",
+        title: zh ? "Ada · 把周末，还给自己。" : "Ada · A little more weekend for you",
+        playLabel: zh ? "把周末，还给自己" : "A little more weekend",
+        playAria: zh ? "播放 Ada 介绍短片，64 秒" : "Play the 64-second Ada film",
+        analyticsMethod: "ada-overview",
+      };
 
   const player = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
@@ -75,11 +44,11 @@ function IntroPlayer({ locale, preload = "none", mode }: { locale: Locale; prelo
       <div className={styles.screen}>
         <video
           ref={player}
-          width={film.width}
-          height={film.height}
+          width={1920}
+          height={1080}
           controls
           playsInline
-          preload={preload}
+          preload="none"
           poster={film.poster}
           aria-label={film.title}
           onPlay={() => setStarted(true)}
@@ -92,7 +61,7 @@ function IntroPlayer({ locale, preload = "none", mode }: { locale: Locale; prelo
           <track kind="captions" src={film.captions} srcLang={film.language} label={film.captionLabel} />
           {film.title}
         </video>
-        {film.showOverlay && !started && !error && (
+        {!started && !error && (
           <button
             className={styles.play}
             type="button"

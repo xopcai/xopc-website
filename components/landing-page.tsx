@@ -101,14 +101,9 @@ export function LandingPage({ locale, messages: m, docHome }: { locale: Locale; 
           <p>{c.filmDesc}</p>
         </div>
         <div className={styles.film}>
-          <ProductIntroVideo locale={locale} overview />
+          <ProductIntroVideo locale={locale} variant="launch" />
         </div>
         <p className={styles.filmNote}>{c.filmNote}</p>
-        <Link className={styles.textLink} href={`/${locale}/learn`}>
-          <Play size={14} aria-hidden="true" />
-          {c.moreFilms}
-          <ArrowUpRight size={14} aria-hidden="true" />
-        </Link>
       </section>
 
       <LandingStory locale={locale} />
@@ -136,10 +131,6 @@ export function LandingPage({ locale, messages: m, docHome }: { locale: Locale; 
                 className={styles.watchFilm}
                 analyticsMethod="work-overview"
               />
-              <Link className={styles.textLink} href={`/${locale}/use-cases`}>
-                {c.spreads.work.linkLabel}
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </Link>
             </div>
           </div>
           <div className={styles.spreadMedia}>
@@ -218,13 +209,7 @@ export function LandingPage({ locale, messages: m, docHome }: { locale: Locale; 
             <div key={row.num} className={styles.editorialRow}>
               <span className={styles.rowNum}>{row.num}</span>
               <h3>{row.title}</h3>
-              <div className={styles.rowRight}>
-                <p>{row.body}</p>
-                <Link className={styles.textLink} href={`/${locale}/${row.href}`}>
-                  {row.linkLabel}
-                  <ArrowUpRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
+              <p>{row.body}</p>
             </div>
           ))}
         </div>

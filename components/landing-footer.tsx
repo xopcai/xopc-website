@@ -22,14 +22,11 @@ export function LandingFooter({ footer, docsHref, locale }: Props) {
           <XopcLogoMark />
         </div>
         <div className="footer-link-groups">
-        <section className="footer-link-group" aria-label={locale === "zh" ? "探索与学习" : "Explore & learn"}>
-          <h2>{locale === "zh" ? "探索与学习" : "Explore & learn"}</h2>
+        <section className="footer-link-group" aria-label={locale === "zh" ? "产品与文档" : "Product & docs"}>
+          <h2>{locale === "zh" ? "产品与文档" : "Product & docs"}</h2>
           <ul className="footer-links">
             <li><a href={`/${locale}/ada`}>Ada</a></li>
-            <li><a href={`/${locale}/product-map`}>{locale === "zh" ? "产品探索" : "Product explorer"}</a></li>
-            <li><a href={`/${locale}/learn`}>{locale === "zh" ? "实战教程" : "Tutorials"}</a></li>
             <li><a href={docsHref} target="_blank" rel="noopener noreferrer">{footer.docs}</a></li>
-            <li><a href={`/${locale}/blog`}>{locale === "zh" ? "技术博客" : "Blog"}</a></li>
           </ul>
         </section>
         <section className="footer-link-group" aria-label={locale === "zh" ? "支持与社区" : "Support & community"}>

@@ -129,10 +129,6 @@ export function AdaPage({ locale, messages, docHome }: Props) {
             {c.workspace}
             <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
-          <Link href={`/${locale}/learn`}>
-            {c.learn}
-            <ArrowUpRight size={16} aria-hidden="true" />
-          </Link>
         </div>
       </section>
 

@@ -405,7 +405,6 @@
     }
 
     .landing-page .nav-map-mobile { display: none; }
-    .landing-page .site-header-spacer { height: 68px; }
     @media (max-width: 760px) {
       .landing-page .mobile-nav-menu { display: block; }
       .landing-page .nav-map-mobile { display: none; }
@@ -419,7 +418,6 @@
         margin-left: auto;
       }
       .landing-page .nav-extra{ display: none; }
-      .landing-page .site-header-spacer { height: 64px; }
     }
 
     @media (max-width: 390px) {

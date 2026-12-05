@@ -10,7 +10,7 @@ export const experienceCopy = {
       { title: "准备一次汇报", body: "把数据和结论做成可继续编辑的 PPT。", alt: "xopc 交付的销售汇报：数据结论与月度趋势图", chapter: 3, asset: "slides" },
       { title: "看结果，再修改", body: "调整汇报重点，让成果贴合你的需要。", alt: "按用户要求修改的 PPT：周五之前的三项行动", chapter: 4, asset: "revision" },
     ] },
-    choose: "一个 xopc，两种开始方式。", personalHint: "随时聊聊，也能交代事情。", workHint: "带上资料，直接开始工作。", personalTags: "对话 · 偏好 · 委托", workTags: "文件 · 项目 · 交付", explore: "看看它能做什么", try: "下载 xopc", samples: "从真实场景开始", tutorials: "跟着教程动手", bridgeTitle: "聊清方向。\n也能亲手推进。", bridgeDesc: "你可以先和助理聊聊，也可以带上文件直接开始。Personal AI 和 Work 是两种开始方式，都可以用来处理工作与生活中的事情。", bridge: [
+    choose: "一个 xopc，两种开始方式。", personalHint: "随时聊聊，也能交代事情。", workHint: "带上资料，直接开始工作。", personalTags: "对话 · 偏好 · 委托", workTags: "文件 · 项目 · 交付", try: "下载 xopc", bridgeTitle: "聊清方向。\n也能亲手推进。", bridgeDesc: "你可以先和助理聊聊，也可以带上文件直接开始。Personal AI 和 Work 是两种开始方式，都可以用来处理工作与生活中的事情。", bridge: [
       { label: "从对话开始", body: "说说近况，也能交办一件事。", mode: "Personal AI" },
       { label: "从资料开始", body: "带入文件，直接推进具体工作。", mode: "Work" },
     ], bridgeContinue: "无论从哪里开始，都能检查结果，继续讨论和修改。",
@@ -26,7 +26,7 @@ export const experienceCopy = {
       { title: "Prepare a presentation", body: "Turn data and conclusions into slides you can edit.", alt: "An English presentation delivered by xopc, with sales figures and a monthly trend chart", chapter: 3, asset: "slides" },
       { title: "Review. Ask for a change.", body: "Refine the presentation to fit your audience and your goal.", alt: "A revised English presentation with three actions to complete before Friday", chapter: 4, asset: "revision" },
     ] },
-    choose: "One xopc. Two ways to begin.", personalHint: "Talk things through. Delegate a task.", workHint: "Bring your files. Get to work.", personalTags: "Conversation · Preferences · Delegation", workTags: "Files · Projects · Deliverables", explore: "See what it can do", try: "Download xopc", samples: "Start with a real task", tutorials: "Try a guided tutorial", bridgeTitle: "Talk it through.\nTake it forward.", bridgeDesc: "Talk with your assistant in Personal AI, or bring files straight to Work. These are two ways to begin, and both can help with work and everyday life.", bridge: [
+    choose: "One xopc. Two ways to begin.", personalHint: "Talk things through. Delegate a task.", workHint: "Bring your files. Get to work.", personalTags: "Conversation · Preferences · Delegation", workTags: "Files · Projects · Deliverables", try: "Download xopc", bridgeTitle: "Talk it through.\nTake it forward.", bridgeDesc: "Talk with your assistant in Personal AI, or bring files straight to Work. These are two ways to begin, and both can help with work and everyday life.", bridge: [
       { label: "Start with a conversation", body: "Share what is happening. Give it something to do.", mode: "Personal AI" },
       { label: "Start with your files", body: "Bring your material. Work directly on the task.", mode: "Work" },
     ], bridgeContinue: "Either way, review the result, keep talking and refine the work.",

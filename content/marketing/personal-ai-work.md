@@ -34,7 +34,7 @@ Safe crop ledgers and source artifact hashes are stored with each source project
 - Work export: scripts/sync-work-film.mjs → content/work/manifest.json and public/media/product/work/v1/.
 - Reviewed image export: scripts/sync-experience-previews.mjs → content/marketing/experience-previews.json and public/media/product/experiences/v2/.
 - Only approved MP4/JPG/VTT and optimized safe crops go to the website. Keep raw desktop captures, logs, fonts and credentials private. New revisions require new immutable release versions.
-- The previous Personal AI v2 and official introduction v3 assets remain available. Full onboarding and existing scenario tutorials remain in learning and product exploration.
+- The previous Personal AI v2 assets remain available.
 - Run website lint/build; check zh/en, desktop/mobile, modal close/focus, localized media, chapter seeking and live HTTP 206 range requests after deployment.
 
 The execution/results emphasis of Codex and the personal relationship of dots informed the structure. Their infrastructure capabilities are not claims about xopc.

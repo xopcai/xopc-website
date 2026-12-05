@@ -141,7 +141,6 @@
 .filmHeading > p { max-width: 330px; font-size: 15px; line-height: 1.85; color: var(--muted); margin: 0; }
 .film { padding: 10px; border: 1px solid var(--line); border-radius: 22px; background: var(--sage); }
 .page .filmNote { color: var(--muted); font-size: 12px; line-height: 1.8; margin-top: 14px; }
-.filmSection > .textLink { margin-top: 14px; }
 
 /* Screen 3 · Restored Scroll-Driven Interactive Story (LandingStory) */
 .intro { max-width: 1000px; padding: 36px 24px 0; margin: auto; text-align: center; }
@@ -311,8 +310,7 @@
   margin: 0; font-size: clamp(20px, 2.2vw, 26px); font-weight: 500;
   line-height: 1.38; letter-spacing: -.03em; color: var(--ink); text-wrap: balance;
 }
-.rowRight p { margin: 0 0 10px; font-size: 15px; line-height: 1.85; color: var(--muted); }
-.rowRight .textLink { justify-content: flex-start; color: var(--blue); }
+.editorialRow > p { margin: 0; font-size: 15px; line-height: 1.85; color: var(--muted); }
 
 /* Screen 4 · Quiet Vision Pause (restored before Trust) */
 .vision { max-width: 820px; padding: 112px 24px 104px; margin: auto; text-align: center; }

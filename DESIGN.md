@@ -6,8 +6,8 @@ The public website uses the warm, companion-led homepage as its visual reference
 `app/styles/landing/brand-system.css` is the shared source for paper, surface, ink,
 muted text, sage and blue tokens in both themes. It supersedes the older palette
 examples below for public website pages. Do not introduce route-specific theme
-palettes: the homepage, use cases, explorer, blog, tutorials and legal pages share
-these tokens while retaining their own content layouts.
+palettes. The homepage, Ada and legal pages share these tokens while retaining
+their own content layouts.
 
 Keep the complete primary navigation consistent between pages. Below 1200px,
 use the accessible menu instead of squeezing or silently removing destinations.
