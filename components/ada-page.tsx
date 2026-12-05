@@ -47,9 +47,6 @@ export function AdaPage({ locale, messages, docHome }: Props) {
             <ProductFilmButton locale={locale} film={film} title={c.film} label={c.watch} />
           </div>
           <p className={styles.included}>{c.included}</p>
-          <a className={styles.scrollLine} href="#ada-preview" aria-label={c.watch}>
-            <span aria-hidden="true" />
-          </a>
         </div>
       </section>
 
@@ -57,7 +54,6 @@ export function AdaPage({ locale, messages, docHome }: Props) {
         <div className={storyStyles.film}>
           <ProductIntroVideo locale={locale} variant="ada" />
         </div>
-        <p className={styles.previewCaption}>{c.demo}</p>
       </section>
 
       <section className={styles.introduction} aria-labelledby="ada-introduction">
@@ -125,7 +121,7 @@ export function AdaPage({ locale, messages, docHome }: Props) {
         <h2 id="ada-xopc">{c.relationship}</h2>
         <p>{c.relationshipBody}</p>
         <div className={styles.links}>
-          <Link href={`/${locale}#loop`}>
+          <Link href={`/${locale}#capabilities`}>
             {c.workspace}
             <ArrowUpRight size={16} aria-hidden="true" />
           </Link>

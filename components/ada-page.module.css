@@ -61,20 +61,16 @@
 .companionGlow {
   position: absolute;
   z-index: -1;
-  top: -28px;
+  top: -24px;
   left: 50%;
   width: min(560px, 120%);
-  height: 270px;
+  height: 240px;
   transform: translateX(-50%);
-  background:
-    radial-gradient(ellipse 48% 48% at 36% 44%, color-mix(in srgb, #e5b8a4 24%, transparent), transparent 70%),
-    radial-gradient(ellipse 50% 50% at 64% 52%, color-mix(in srgb, var(--blue) 12%, transparent), transparent 72%);
+  background: radial-gradient(ellipse 54% 50% at 50% 44%, color-mix(in srgb, var(--blue) 16%, transparent), transparent 72%);
   pointer-events: none;
 }
 :global(html[data-theme="dark"]) .companionGlow {
-  background:
-    radial-gradient(ellipse 52% 50% at 50% 46%, color-mix(in srgb, var(--blue) 16%, transparent), transparent 70%),
-    radial-gradient(ellipse 42% 44% at 36% 56%, color-mix(in srgb, #d4a68c 8%, transparent), transparent 68%);
+  background: radial-gradient(ellipse 56% 52% at 50% 44%, color-mix(in srgb, var(--blue) 18%, transparent), transparent 72%);
 }
 .companionLogo { width: 186px; height: 186px; }
 .companionBubble {
@@ -284,10 +280,11 @@
 }
 .stagePreview {
   min-width: 0;
-  padding: 22px;
-  background: var(--sage);
-  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
-  border-radius: 24px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  box-shadow: var(--rim);
 }
 
 /* 4-Row Editorial Capabilities Index (borderless hairline rhythm) */
@@ -344,11 +341,12 @@
 /* Relationship Band */
 .relationship {
   max-width: 1120px;
-  padding: 76px 32px;
+  padding: 72px 32px;
   margin: 88px auto;
-  background: var(--sage);
-  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
-  border-radius: 28px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  box-shadow: var(--rim);
   text-align: center;
 }
 .relationship h2 { margin: 16px 0 0; }

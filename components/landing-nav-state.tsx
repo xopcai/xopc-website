@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const NAV_SECTION_IDS = ["why", "loop", "trust", "download"];
+const NAV_SECTION_IDS = ["capabilities", "ecosystem", "trust", "download"];
 
 export function LandingNavState() {
   useEffect(() => {

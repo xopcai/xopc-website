@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { BookOpen, Download, Github, Home, Menu, Sparkles, X } from "lucide-react";
+import { BookOpen, Cpu, Download, Github, Home, Layers, Menu, ShieldCheck, Sparkles, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 import { AnimatedRouteLink } from "@/components/animated-route-link";
@@ -18,11 +18,12 @@ const menuCopy = {
     open: "打开导航菜单",
     close: "关闭导航菜单",
     title: "浏览 xopc",
-    subtitle: "从你想完成的事情开始",
-    home: "首页",
-    homeHint: "了解 xopc 如何工作",
-    docs: "文档",
-    docsHint: "安装、配置与开发参考",
+    home: "xopc 首页",
+    capabilities: "核心能力",
+    ada: "Ada · 个人 Agent",
+    ecosystem: "全端与生态",
+    trust: "信任与安全",
+    docs: "使用文档",
     download: "下载 xopc",
     github: "在 GitHub 查看源码",
   },
@@ -30,11 +31,12 @@ const menuCopy = {
     open: "Open navigation menu",
     close: "Close navigation menu",
     title: "Explore xopc",
-    subtitle: "Start with what you want to get done",
-    home: "Home",
-    homeHint: "See how xopc works",
-    docs: "Docs",
-    docsHint: "Installation, configuration, and developer reference",
+    home: "xopc Home",
+    capabilities: "Capabilities",
+    ada: "Ada · Personal Agent",
+    ecosystem: "Ecosystem",
+    trust: "Trust & Privacy",
+    docs: "Documentation",
     download: "Download xopc",
     github: "View source on GitHub",
   },
@@ -60,14 +62,17 @@ export function MobileNavMenu({
   }, [open]);
 
   const close = () => setOpen(false);
-  const items = [
-    { href: `/${locale}`, label: "xopc", hint: text.homeHint, icon: Home, active: pathname === `/${locale}` },
-    { href: `/${locale}/ada`, label: "Ada", hint: locale === "zh" ? "认识你的个人 Agent" : "Meet your personal Agent", icon: Sparkles, active: pathname === `/${locale}/ada` },
-  ];
+  const home = `/${locale}`;
 
   return (
     <div className="mobile-nav-menu">
-      <button className="mobile-nav-trigger" type="button" aria-label={text.open} aria-expanded={open} onClick={() => setOpen(true)}>
+      <button
+        className="mobile-nav-trigger"
+        type="button"
+        aria-label={text.open}
+        aria-expanded={open}
+        onClick={() => setOpen(true)}
+      >
         <Menu strokeWidth={1.8} aria-hidden />
       </button>
       <dialog
@@ -85,36 +90,53 @@ export function MobileNavMenu({
       >
         <div className="mobile-nav-panel">
           <header className="mobile-nav-panel-head">
-            <Link href={`/${locale}`} className="mobile-nav-brand" onClick={close}>
+            <Link href={home} className="mobile-nav-brand" onClick={close}>
               <XopcLogoMark />
               <span><strong>xopc</strong></span>
             </Link>
-            <button type="button" aria-label={text.close} onClick={close}><X aria-hidden /></button>
+            <button type="button" aria-label={text.close} onClick={close}>
+              <X aria-hidden />
+            </button>
           </header>
 
           <div className="mobile-nav-links">
-            {items.map((item) => {
-              const Icon = item.icon;
-              return (
-                <AnimatedRouteLink
-                  href={item.href}
-                  className={item.active ? "is-active" : undefined}
-                  aria-current={item.active ? "page" : undefined}
-                  onClick={close}
-                  key={item.href}
-                >
-                  <Icon strokeWidth={1.7} aria-hidden />
-                  <span><strong>{item.label}</strong></span>
-                </AnimatedRouteLink>
-              );
-            })}
+            <AnimatedRouteLink
+              href={home}
+              className={pathname === home ? "is-active" : undefined}
+              aria-current={pathname === home ? "page" : undefined}
+              onClick={close}
+            >
+              <Home strokeWidth={1.7} aria-hidden />
+              <span><strong>{text.home}</strong></span>
+            </AnimatedRouteLink>
+            <Link href={`${home}#capabilities`} onClick={close}>
+              <Layers strokeWidth={1.7} aria-hidden />
+              <span><strong>{text.capabilities}</strong></span>
+            </Link>
+            <AnimatedRouteLink
+              href={`${home}/ada`}
+              className={pathname === `${home}/ada` ? "is-active" : undefined}
+              aria-current={pathname === `${home}/ada` ? "page" : undefined}
+              onClick={close}
+            >
+              <Sparkles strokeWidth={1.7} aria-hidden />
+              <span><strong>{text.ada}</strong></span>
+            </AnimatedRouteLink>
+            <Link href={`${home}#ecosystem`} onClick={close}>
+              <Cpu strokeWidth={1.7} aria-hidden />
+              <span><strong>{text.ecosystem}</strong></span>
+            </Link>
+            <Link href={`${home}#trust`} onClick={close}>
+              <ShieldCheck strokeWidth={1.7} aria-hidden />
+              <span><strong>{text.trust}</strong></span>
+            </Link>
             <a href={docBaseUrl(locale)} target="_blank" rel="noopener noreferrer" onClick={close}>
               <BookOpen strokeWidth={1.7} aria-hidden />
               <span><strong>{text.docs}</strong></span>
             </a>
           </div>
 
-          <footer className="mobile-nav-panel-footer">
+          <div className="mobile-nav-panel-footer">
             <div className="mobile-nav-preferences">
               <span>{locale === "zh" ? "语言与外观" : "Language & appearance"}</span>
               <div>
@@ -133,9 +155,27 @@ export function MobileNavMenu({
                 />
               </div>
             </div>
-            <Link className="mobile-nav-download" href={`/${locale}#download`} onClick={close} data-product-event="nav_download_clicked" data-product-method="mobile-menu"><Download aria-hidden />{text.download}</Link>
-            <a className="mobile-nav-github" href={LANDING_GITHUB_REPO} target="_blank" rel="noopener noreferrer" onClick={close}><Github aria-hidden />{text.github}</a>
-          </footer>
+            <Link
+              className="mobile-nav-download"
+              href={`${home}#download`}
+              onClick={close}
+              data-product-event="nav_download_clicked"
+              data-product-method="mobile-menu"
+            >
+              <Download aria-hidden />
+              {text.download}
+            </Link>
+            <a
+              className="mobile-nav-github"
+              href={LANDING_GITHUB_REPO}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={close}
+            >
+              <Github aria-hidden />
+              {text.github}
+            </a>
+          </div>
         </div>
       </dialog>
     </div>

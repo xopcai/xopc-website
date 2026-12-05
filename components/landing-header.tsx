@@ -26,29 +26,50 @@ export function LandingHeader({
   activePage = "xopc",
 }: Props) {
   const home = `/${locale}`;
+  const isHome = activePage === "xopc";
+  const anchor = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
+
+  const labels = locale === "zh"
+    ? { capabilities: "能力", ecosystem: "生态", trust: "信任与安全" }
+    : { capabilities: "Capabilities", ecosystem: "Ecosystem", trust: "Trust" };
 
   return (
-    <nav
-      aria-label={locale === "zh" ? "主导航" : "Main navigation"}
-    >
+    <nav aria-label={locale === "zh" ? "主导航" : "Main navigation"}>
       <div className="container nav-inner">
         <div className="nav-leading">
           <MobileNavMenu locale={locale} header={header} />
           <div className="nav-logo">
-            <LogoHomeLink
-              locale={locale}
-              ariaLabel="xopc home"
-            />
+            <LogoHomeLink locale={locale} ariaLabel="xopc home" />
           </div>
         </div>
         <ul className="nav-links">
-          <li><AnimatedRouteLink href={home} className={activePage === "xopc" ? "is-active" : undefined} aria-current={activePage === "xopc" ? "page" : undefined}>xopc</AnimatedRouteLink></li>
-          <li><AnimatedRouteLink href={`${home}/ada`} className={activePage === "ada" ? "is-active" : undefined} aria-current={activePage === "ada" ? "page" : undefined}>Ada</AnimatedRouteLink></li>
-          <li><a href={docHome} target="_blank" rel="noopener noreferrer">{nav.docs}</a></li>
+          <li>
+            <Link href={anchor("capabilities")}>{labels.capabilities}</Link>
+          </li>
+          <li>
+            <AnimatedRouteLink
+              href={`${home}/ada`}
+              className={activePage === "ada" ? "is-active" : undefined}
+              aria-current={activePage === "ada" ? "page" : undefined}
+            >
+              Ada
+            </AnimatedRouteLink>
+          </li>
+          <li>
+            <Link href={anchor("ecosystem")}>{labels.ecosystem}</Link>
+          </li>
+          <li>
+            <Link href={anchor("trust")}>{labels.trust}</Link>
+          </li>
+          <li>
+            <a href={docHome} target="_blank" rel="noopener noreferrer">
+              {nav.docs}
+            </a>
+          </li>
         </ul>
         <div className="nav-extra">
           <Link
-            href={activePage === "xopc" ? "#download" : `${home}#download`}
+            href={anchor("download")}
             className="nav-download-cta"
             data-product-event="nav_download_clicked"
           >

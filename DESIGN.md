@@ -1,19 +1,10 @@
 # xopc · Design Language
 
-## Public website identity · October 2026
+## Public website identity · December 2026 (Obsidian Precision)
 
-The public website uses the warm, companion-led homepage as its visual reference.
-`app/styles/landing/brand-system.css` is the shared source for paper, surface, ink,
-muted text, sage and blue tokens in both themes. It supersedes the older palette
-examples below for public website pages. Do not introduce route-specific theme
-palettes. The homepage, Ada and legal pages share these tokens while retaining
-their own content layouts.
+The public website uses an **Obsidian Precision** dark-first identity (`#09090b` canvas, `#111114` panels, `1px` hairlines with top specular rim-lights, and calibrated xopc Cobalt `#3b82f6` accent) paired with a crisp **Alabaster Light** theme (`#fafafa` canvas, `#ffffff` panels, `#09090b` ink, `#2563eb` accent). `app/styles/landing/brand-system.css` is the single source of truth for both themes across the homepage, `/ada`, and legal/support pages.
 
-Keep the complete primary navigation consistent between pages. Below 1200px,
-use the accessible menu instead of squeezing or silently removing destinations.
-Loopi and the slogan belong in the homepage introduction; do not repeat a brand
-interlude before downloads. Use calm surfaces, fine borders, balanced headings,
-visible keyboard focus, and reduced-motion-safe interaction feedback.
+The homepage leads with a **Product-First Interactive Workbench** (Ada Delegation, Workbook Formula Diff, Computer & Browser Use with one-click takeover, and Mobile/7-Channel Hub), followed by an asymmetric interactive capability Bento grid, Local Gateway architecture diagram, unified film theater, 5-stage Earned Initiative ladder, and unified desktop/mobile/CLI download dock. Loopi appears as a refined brand emblem and companion presence inside product UIs rather than dominating the hero.
 
 ## 1. Visual theme & atmosphere
 
