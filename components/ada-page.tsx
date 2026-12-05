@@ -13,7 +13,6 @@ import { adaFilm } from "@/lib/ada";
 import { adaCopy } from "@/lib/ada-copy";
 import type { Locale } from "@/lib/i18n/config";
 import type { Messages } from "@/lib/i18n/messages";
-import storyStyles from "./landing-story.module.css";
 import styles from "./ada-page.module.css";
 
 type Props = { locale: Locale; messages: Messages; docHome: string };
@@ -25,7 +24,7 @@ export function AdaPage({ locale, messages, docHome }: Props) {
   const download = `/${locale}#download`;
 
   return (
-    <div className={`landing-page ${storyStyles.page} ${styles.page}`}>
+    <div className={`landing-page ${styles.page}`}>
       <LandingLocaleTransition />
       <LandingNavState />
       <LandingHeader locale={locale} header={messages.header} nav={messages.landing.nav} docHome={docHome} activePage="ada" />
@@ -51,7 +50,7 @@ export function AdaPage({ locale, messages, docHome }: Props) {
       </section>
 
       <section className={styles.previewSection} id="ada-preview" aria-label={c.film}>
-        <div className={storyStyles.film}>
+        <div className={styles.film}>
           <ProductIntroVideo locale={locale} variant="ada" />
         </div>
       </section>

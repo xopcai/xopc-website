@@ -1,4 +1,20 @@
-.page { min-height: 100vh; }
+.page {
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink-body);
+  overflow-x: clip;
+}
+.page h1,
+.page h2 {
+  font-weight: 600;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+.page h2 {
+  white-space: pre-line;
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1.2;
+}
 
 /* Screen 1 · Brand Hero */
 .hero {
@@ -206,6 +222,13 @@
   max-width: 1120px;
   margin: 24px auto 0;
   padding: 40px 32px 0;
+}
+.film {
+  border: 1px solid var(--line-strong);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #09090b;
+  box-shadow: var(--shadow-stage);
 }
 .previewCaption {
   color: var(--muted);
